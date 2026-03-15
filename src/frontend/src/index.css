@@ -1,0 +1,146 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* JLN Smart Assist - White & Green Theme */
+    --background: 1 0 0;
+    --foreground: 0.2 0.02 160;
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.02 160;
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.02 160;
+    --primary: 0.52 0.17 145;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.95 0.04 145;
+    --secondary-foreground: 0.25 0.08 145;
+    --muted: 0.96 0.01 145;
+    --muted-foreground: 0.5 0.04 145;
+    --accent: 0.92 0.06 145;
+    --accent-foreground: 0.3 0.1 145;
+    --destructive: 0.55 0.2 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.9 0.03 145;
+    --input: 0.88 0.04 145;
+    --ring: 0.52 0.17 145;
+    --radius: 1rem;
+    --chart-1: 0.52 0.17 145;
+    --chart-2: 0.65 0.15 145;
+    --chart-3: 0.75 0.1 145;
+    --chart-4: 0.45 0.2 145;
+    --chart-5: 0.35 0.15 145;
+    --sidebar: 0.97 0.02 145;
+    --sidebar-foreground: 0.2 0.02 160;
+    --sidebar-primary: 0.52 0.17 145;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.92 0.06 145;
+    --sidebar-accent-foreground: 0.3 0.1 145;
+    --sidebar-border: 0.9 0.03 145;
+    --sidebar-ring: 0.52 0.17 145;
+
+    /* JLN Custom tokens */
+    --green-50: oklch(0.97 0.02 145);
+    --green-100: oklch(0.93 0.05 145);
+    --green-200: oklch(0.87 0.09 145);
+    --green-500: oklch(0.62 0.17 145);
+    --green-600: oklch(0.52 0.17 145);
+    --green-700: oklch(0.43 0.15 145);
+    --green-800: oklch(0.35 0.12 145);
+    --emergency-red: oklch(0.55 0.2 27);
+    --warning-amber: oklch(0.75 0.15 75);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .jln-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.97 0.03 145) 0%,
+      oklch(0.92 0.07 145) 100%
+    );
+  }
+
+  .jln-card {
+    @apply bg-card rounded-2xl shadow-sm border border-border;
+  }
+
+  .touch-target {
+    min-height: 56px;
+    min-width: 56px;
+  }
+
+  .chat-bubble-bot {
+    @apply bg-secondary text-secondary-foreground rounded-2xl rounded-tl-sm px-4 py-3 text-base max-w-[80%];
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-3 text-base max-w-[80%] ml-auto;
+  }
+
+  .token-circle {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.17 145),
+      oklch(0.43 0.15 145)
+    );
+    @apply text-white rounded-full flex items-center justify-center shadow-lg;
+    width: 160px;
+    height: 160px;
+  }
+
+  .pulse-emergency {
+    animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-red {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .map-hotspot {
+    @apply absolute cursor-pointer transition-all duration-200;
+  }
+
+  .map-hotspot:hover .hotspot-label {
+    @apply scale-110;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "JLN Smart Assist",
+  "short_name": "JLN Assist",
+  "description": "Jawaharlal Nehru Hospital Ajmer - Patient Guidance System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/generated/jln-logo-transparent.dim_200x200.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/generated/jln-logo-transparent.dim_200x200.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
